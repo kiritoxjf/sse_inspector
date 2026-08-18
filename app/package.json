@@ -9,7 +9,10 @@
   "scripts": {
     "demo": "node demo/server.mjs",
     "start": "node demo/server.mjs",
-    "test": "node --test test/store.test.mjs",
-    "package:edge": "pwsh -NoProfile -ExecutionPolicy Bypass -File store/package-edge.ps1"
+    "test": "node --test test/store.test.mjs test/worker.test.mjs",
+    "package:edge": "pwsh -NoProfile -ExecutionPolicy Bypass -File store/package-edge.ps1",
+    "worker:dev": "pnpm dlx wrangler@4.123.0 dev",
+    "worker:deploy": "pnpm dlx wrangler@4.123.0 deploy",
+    "worker:login": "pnpm dlx wrangler@4.123.0 login"
   }
 }

@@ -1,0 +1,8 @@
+name = "sse-inspector-demo"
+main = "worker/index.js"
+compatibility_date = "2026-08-18"
+workers_dev = true
+
+[assets]
+directory = "./demo/public"
+binding = "ASSETS"
