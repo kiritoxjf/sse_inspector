@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SSE Inspector</title>
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="toolbar">
+        <div class="brand-block">
+          <h1>SSE Inspector</h1>
+          <output id="capture-state" class="capture-state" aria-live="polite">未捕获</output>
+        </div>
+        <div class="toolbar-actions">
+          <button id="start-capture" type="button">开始捕获</button>
+          <button id="stop-capture" type="button" disabled>停止</button>
+          <button id="clear-session" type="button" disabled>清空</button>
+          <button id="export-events" type="button" disabled>导出</button>
+        </div>
+      </header>
+
+      <section class="filters" aria-label="筛选条件">
+        <label>
+          <span>搜索</span>
+          <input id="text-filter" type="search" placeholder="URL、事件或内容">
+        </label>
+        <label>
+          <span>事件名</span>
+          <input id="event-filter" type="search" placeholder="message">
+        </label>
+      </section>
+
+      <div class="workspace">
+        <aside class="connections-pane" aria-label="SSE 连接">
+          <div class="pane-heading">
+            <h2>连接</h2>
+            <output id="connection-count">0</output>
+          </div>
+          <div id="connection-list" class="connection-list"></div>
+        </aside>
+
+        <section class="events-pane" aria-label="事件时间线">
+          <div class="pane-heading event-heading">
+            <div>
+              <h2>事件</h2>
+              <output id="event-summary">未选择连接</output>
+            </div>
+            <button id="copy-event" type="button" disabled>复制事件</button>
+          </div>
+          <div class="event-columns" aria-hidden="true">
+            <span>#</span><span>时间</span><span>事件</span><span>ID</span><span>数据</span>
+          </div>
+          <div id="events-viewport" class="events-viewport">
+            <div id="events-spacer"></div>
+            <div id="events-rows" class="events-rows"></div>
+          </div>
+        </section>
+
+        <aside id="detail-pane" class="detail-pane" aria-label="消息预览" hidden>
+          <div class="pane-heading">
+            <div>
+              <h2>预览</h2>
+              <output id="detail-status"></output>
+            </div>
+            <div class="preview-actions">
+              <button id="expand-all" type="button" aria-pressed="false">默认展开全部</button>
+              <button id="close-preview" class="icon-button" type="button" aria-label="关闭预览" title="关闭预览">&times;</button>
+            </div>
+          </div>
+          <div id="event-meta" class="event-meta"></div>
+          <div class="detail-tabs" role="tablist" aria-label="事件内容">
+            <button id="formatted-tab" type="button" role="tab" aria-selected="true">预览</button>
+            <button id="raw-tab" type="button" role="tab" aria-selected="false">原始内容</button>
+          </div>
+          <div id="formatted-content" class="event-content"></div>
+          <pre id="raw-content" class="event-content raw-content" hidden></pre>
+        </aside>
+      </div>
+    </main>
+    <script src="panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sse-inspector-demo
+    runtime: node
+    rootDir: app
+    buildCommand: npm install && npm test
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
